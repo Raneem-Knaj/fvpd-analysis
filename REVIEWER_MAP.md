@@ -1,11 +1,16 @@
 # Reviewer requests → code → output
 
-Every analysis requested by the reviewers, the command that produces it, and
-where the result appears. Anyone can re-run the whole set from the deposited
-data.
+This document maps each reviewer request to the corresponding analysis, code path,
+and output. The revised manuscript uses the full-frame (~30 fps) extraction as the
+primary analysis throughout.
+
+The deposited participant-level dataset contains the final full-frame analysis file
+only. The original 6-fps participant-level feature file is retained securely by the
+authors as analysis provenance and is **not** part of the Enlighten deposit or the
+public code repository.
 
 **Two commands reproduce every statistic and figure reported in the revised
-manuscript, from the deposited participant-level dataset:**
+manuscript from the deposited participant-level dataset:**
 
 ```cmd
 python src\run_analysis.py --features FVPD_participant_level.xlsx
@@ -13,10 +18,10 @@ python src\make_figures.py --features FVPD_participant_level.xlsx
 ```
 
 `FVPD_participant_level.xlsx` is the pseudonymised, analysis-ready file from the
-dataset record. It is self-contained: no second input file is needed, and it
-contains no identifiers or media links.
+dataset record. It is self-contained for the revised manuscript analyses and contains
+no direct identifiers or media links.
 
-Add `--quick` to skip the bootstrap resampling while testing.
+Add `--quick` to skip bootstrap resampling while testing.
 
 ---
 
@@ -46,7 +51,7 @@ Add `--quick` to skip the bootstrap resampling while testing.
 | 2.3a | **Composite reliability (Cronbach's α)** | `src\run_analysis.py` | `Composite_Reliability.csv` |
 | 2.3b | **AU06 / AU12 correlation and individual-AU analyses** | `src\run_analysis.py` | `Component_Correlations.csv`, `SuppS1_Individual_AUs.csv` |
 | 2.3c | **FEV operationalisation** | — | Renamed BAD; the distinction from temporal variability is stated in Methods |
-| 2.4 | **Re-analyse at full frame rate** | `src\compare_sampling_rates.py` | `rate_comparison_measures.csv`, `rate_comparison_models.csv`, `rate_comparison_summary.txt`, `fig_rate_comparison.png` |
+| 2.4 | **Re-analyse at full frame rate** | Full-frame extraction and moderation re-analysis completed; `src\compare_sampling_rates.py` documents the 6-vs-30-fps comparison using the securely retained original 6-fps feature file | `rate_comparison_measures.csv`, `rate_comparison_models.csv`, `rate_comparison_summary.txt`, `fig_rate_comparison.png` |
 | 2.5 | **PHQ-9 non-linearity** | `src\run_analysis.py` | `SuppS2_Linearity.csv` — quadratic and categorical models |
 | 2.6 | Medication status | — | Discussion; not measured |
 | 2.7 | **Johnson–Neyman boundary CI** | `src\run_analysis.py` | `Johnson_Neyman.csv` — 5,000-resample bootstrap CI |
@@ -144,32 +149,38 @@ composites (`Composite_Reliability.csv`).
 
 ## What is and is not in `reference_outputs/`
 
-Everything the manuscript reports is there, computed from the deposited
-participant-level file, so any number can be checked without running anything.
+All statistics and figures reported in the revised manuscript's primary
+full-frame analysis are included as aggregate reference outputs and can be
+reproduced from the deposited 30-fps participant-level dataset.
 
-Two analyses are **not** included because they require the frame-level cache
-(184,104 rows of per-frame AU intensities), which is not deposited: the
-recordings were not consented for release, and the cache is derived directly
-from them.
+The original 6-fps participant-level feature file is retained securely by the
+authors as analysis provenance and is not part of the deposited dataset. It is
+not publicly released and is not required to reproduce the revised manuscript,
+which uses the full-frame extraction throughout.
 
-| Analysis | Requires | Status |
+| Analysis | Data required | Status |
 |---|---|---|
-| Sampling-rate comparison, 6 fps vs 30 fps | deposited files only | **included** |
-| Convergence across 5 intermediate rates | frame cache | depositor only |
-| Temporal measures (velocity, dwell time, entropy) | frame cache | depositor only |
+| Revised 30-fps manuscript analyses | deposited 30-fps participant-level file | **fully reproducible** |
+| Sampling-rate comparison, 6 fps vs 30 fps | retained original 6-fps features + final 30-fps features | **aggregate comparison outputs provided** |
+| Convergence across intermediate sampling rates | frame-level cache | depositor only |
+| Temporal measures (velocity, dwell time, entropy) | frame-level cache | depositor only |
 
-The comparison that matters for the reviewer's request — whether the reported
-findings change between the original sampling and the full frame rate — is
-included in full, for all 20 AUs, all three constructs and all 15 models, as
-aggregate outputs. The two participant-level files it was computed from are
-held in the dataset record under its access conditions, so a researcher granted
-access can re-run the comparison; they are deliberately absent from this
-repository.
+The sampling-rate comparison was performed to address the reviewer's concern
+about the original temporal downsampling. Aggregate results for all 20 AUs, the
+three composite measures and all 15 moderation models are provided in
+`reference_outputs/`. These outputs document whether the substantive conclusions
+changed after full-frame re-extraction.
+
+The underlying original 6-fps participant-level feature file is retained by the
+authors but is not deposited because it is not part of the final analysis dataset
+reported in the revised manuscript. Accordingly, the 6-vs-30-fps comparison
+itself cannot be independently re-run from the deposited dataset alone; the
+deposited 30-fps file reproduces the revised manuscript analyses.
 
 ### A note on the 6 fps figures
 
-Three sets of numbers exist for the 6 fps analysis, and they differ for reasons
-that are documented rather than competing:
+Three sets of numbers exist for the 6-fps analysis, and they differ for documented
+reasons rather than representing competing analyses:
 
 | | *p* | ΔR² | Specification |
 |---|---|---|---|
@@ -177,17 +188,36 @@ that are documented rather than competing:
 | Corrected | .011 | .049 | Exact age; 1-df increment |
 | In `rate_comparison_models.csv` | .0085 | .053 | **Banded** age; 1-df increment |
 
-The first two differ only in how ΔR² was defined. The third additionally uses
-the banded-age representation, so that both sides of the sampling-rate
-comparison use the same covariate coding and the comparison is reproducible
-from deposited data. The reported 30 fps result is *p* = .0046, ΔR² = .0619,
-also on banded age.
+The first two differ only in how ΔR² was defined. The third additionally uses the
+banded-age representation, so that both sides of the sampling-rate comparison use
+the same covariate coding. The reported 30-fps result is *p* = .0046,
+ΔR² = .0619, also using banded age.
+
+The banded-age 6-fps comparison was generated from the securely retained original
+6-fps participant-level feature file. That file is preserved as analysis
+provenance but is not included in the Enlighten deposit.
+
+### Age covariate and disclosure-control representation
+
+Exact age is used only for the published aggregate sample description
+(*M* = 21.71, *SD* = 1.87, range 18–25). The deposited participant-level file
+uses three-year age bands as a disclosure-control measure. For regression,
+age-band midpoints are used as the age covariate.
+
+`age_banding_sensitivity.csv` compares all 15 moderation models under exact-age
+and banded-age coding. No model changes nominal significance status, and the
+maximum absolute change in an interaction coefficient is 0.00007.
+
+`Sample_Age_Descriptives.csv` provides the non-disclosive aggregate exact-age
+summary used in the manuscript. Midpoint-based descriptives in the analysis
+pipeline are explicitly labelled as covariate descriptives and are not reported
+as sample-age characteristics.
 
 ---
 
 ## Full frame-rate re-analysis (2.4)
 
-The extraction was re-run over every frame of all 103 recordings.
+The extraction was re-run over every available frame of all 103 recordings.
 
 | | |
 |---|---|
@@ -195,26 +225,28 @@ The extraction was re-run over every frame of all 103 recordings.
 | Participants | 103 |
 | Mean duration | 59.6 s (58.1–60.7) |
 | Frame rate | 29.97 (29.84–30.06) |
-| Face-detection rate | 99.96% |
+| Overall face-detection rate | 99.96% |
 
-The convergence analysis compares participant-level estimates at 30, 15, 10, 6
-and 3 fps from that single extraction and re-estimates all 15 models at each
-rate. Agreement between the two sampling rates varies markedly across action units:
-slow, sustained actions are essentially invariant (AU06 *r* = .999, AU12
-*r* = .993), while rapid transient actions differ substantially, most notably
-AU43 (eye closure, *r* = .633). This is consistent with greater sampling
-sensitivity for rapid transient AUs, whose duration can fall below the coarser
-sampling interval; we report the pattern without claiming that temporal
-dynamics alone account for it.
+The public sampling-rate comparison contrasts the original reduced-rate
+participant-level features with the final full-frame features. Agreement between
+the two sampling rates varies across action units: AU06 and AU12 agree closely
+between 6 and 30 fps, while AU43 shows substantially lower agreement. This pattern
+is consistent with greater sampling sensitivity for rapid transient AUs; we do
+not claim that temporal dynamics alone account for the differences.
 
-Because the constructs on which the hypotheses rest are composed of slow-varying
-AUs, PAS agreed at *r* = .997 between the two sampling rates with an identical
-mean. The reported interaction was robust to full-frame re-extraction and became
-somewhat larger under the denser sampling (ΔR² .049 → .062; *p* .011 → .005).
-With BH *q* = .068 it remains exploratory: robustness under re-extraction is not
-confirmation, and no result survives correction for multiple comparisons.
+PAS agreed at *r* = .997 between the two sampling rates with an identical mean.
+The Neuroticism × depression interaction on PAS remained in the same direction and
+was somewhat larger under the denser sampling. In the banded-age comparison used
+for the reproducibility analysis, ΔR² changed from .053 at 6 fps to .062 at 30 fps
+and *p* changed from .0085 to .0046. No model changed nominal significance status
+across the 15 moderation models.
 
-All analyses in the revised manuscript use the full 30 fps extraction.
+With BH *q* = .068 in the final 30-fps analysis, the interaction remains
+exploratory: robustness under re-extraction is not confirmation, and no result
+survives correction for multiple comparisons.
+
+All primary analyses in the revised manuscript use the full 30-fps extraction.
+The original 6-fps analysis is retained only as a robustness/provenance comparison.
 
 ---
 
@@ -224,9 +256,10 @@ This path is for the depositor only. It requires the original recordings and a
 local questionnaire file holding depression, personality and demographic scores
 keyed to the video filenames. Neither is deposited: the recordings were not
 consented for release, and the questionnaire file carries direct identifiers.
-Reviewers and reusers should start from `FVPD_participant_level.xlsx` instead,
-which reproduces every reported statistic in under five minutes.
 
+Reviewers and reusers should start from `FVPD_participant_level.xlsx`, which
+reproduces the complete primary full-frame analysis reported in the revised
+manuscript in under five minutes.
 
 ```cmd
 REM extraction environment
@@ -245,4 +278,5 @@ the extraction workflow.
 Extraction requires approximately 3.9 s per frame on a standard laptop CPU,
 amounting to roughly 200 hours for the complete dataset; it was distributed
 across multiple machines. Starting from `FVPD_participant_level.xlsx` instead
-reproduces every reported statistic in under five minutes.
+reproduces the complete primary full-frame manuscript analysis in under five
+minutes.

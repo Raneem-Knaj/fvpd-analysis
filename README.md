@@ -16,8 +16,8 @@ The pipeline takes participant videos (or a ready-made feature file) and produce
 Every analysis requested in peer review, the command that produces it, and where
 the result appears, are listed in **[REVIEWER_MAP.md](REVIEWER_MAP.md)**.
 
-Two commands reproduce every reported statistic and figure from the deposited
-data, in under five minutes:
+Two commands reproduce every statistic and figure in the revised manuscript's
+primary full-frame analysis from the deposited dataset, in under five minutes:
 
 ```cmd
 python src\run_analysis.py --features FVPD_participant_level.xlsx
@@ -163,9 +163,9 @@ Everything is written to `outputs/results.xlsx` (one sheet per table) and as ind
 
 **Multiplicity is reported, never hidden.** Every table carries uncorrected *p*, BH *q*, and Bonferroni *p* side by side, plus the family-wise error rate for the family of tests. No result in this study survives either correction, and the findings are described as exploratory throughout.
 
-**Participant-level data are never in this repository.** Only aggregate outputs and the synthetic dataset are public; the participant-level files live in the dataset record under its access conditions. `python src/check_repo_safety.py` enforces this by inspecting file content rather than filenames, and should be run before every commit.
+**Participant-level data are never in this repository.** Only aggregate outputs and the synthetic dataset are public. The final full-frame participant-level file is held in the dataset record under its access conditions. The original 6-fps participant-level feature file is retained securely by the authors as analysis provenance and is not deposited. `python src/check_repo_safety.py` enforces the public-repository boundary by inspecting file content rather than filenames, and should be run before every commit.
 
-**Age is deposited in bands.** Exact age combined with sex and PHQ-9 severity band left 19 of 103 participants uniquely identifiable, so age is released as three-year bands and the pipeline uses band midpoints as the covariate. `reference_outputs/age_banding_sensitivity.csv` reports all 15 models under both specifications: the largest difference in any interaction coefficient is 0.00007 and no result changes significance status.
+**Age is deposited in bands.** Exact age combined with sex and PHQ-9 severity band left 19 of 103 participants in a unique cell; three-year age bands reduce this to 8 rather than eliminating unique cells. The pipeline uses band midpoints as the age covariate. `reference_outputs/age_banding_sensitivity.csv` reports all 15 models under both specifications: the largest difference in any interaction coefficient is 0.00007 and no result changes significance status.
 
 **Stored DVs are preferred over recomputed ones.** If your file already contains DFI/PAS/BAD columns they are used as-is, so results reproduce exactly rather than shifting because AU values were rounded on export. Pass `recompute_dvs=True` to `load_dataset` to override.
 
@@ -218,7 +218,7 @@ jn = fvpd.johnson_neyman(df, "PAS", "N", n_boot=5000)
 
 ## Data availability
 
-The participant-level dataset is **restricted**. Participants did not consent to release of the facial video or audio recordings; those are excluded entirely and are not available under any circumstances.
+The final full-frame participant-level dataset is **restricted**. Participants did not consent to release of the facial video or audio recordings; those are excluded entirely and are not available under any circumstances. The original 6-fps participant-level feature file is retained securely by the authors as analysis provenance and is not part of the Enlighten deposit. Aggregate 6-vs-30-fps comparison outputs are included in `reference_outputs/`, but that comparison cannot be independently re-run from the deposited full-frame file alone.
 
 A DOI has been reserved for the derived dataset at the University of Glasgow's Enlighten: Research Data repository (10.5525/gla.researchdata.2400). The record is not yet live; this section will be updated once deposit is finalised and the access classification confirmed.
 
@@ -269,13 +269,15 @@ Use `--quick` while iterating; drop it for final results.
 
 ## Citation
 
+Stable software concept DOI: **10.5281/zenodo.22120732**. For an exact archived release, use the version-specific DOI shown on that Zenodo version record.
+
 ```bibtex
 @software{knaj_fvpd_analysis,
   author = {Knaj, Raneem and Le Kernec, Julien},
   title  = {FVPD: Analysis code for Big Five moderation of
             depression--facial action unit relationships},
   year   = {2026},
-  doi    = {10.5281/zenodo.22120733},
+  doi    = {10.5281/zenodo.22120732},
   url    = {https://github.com/Raneem-Knaj/fvpd-analysis},
   note   = {Code reproducing the results reported in the associated
             manuscript; reconstructed and verified against archived

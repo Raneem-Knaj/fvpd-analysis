@@ -19,7 +19,8 @@ authors:
     given-names: Julien
     affiliation: "James Watt School of Engineering, University of Glasgow"
 license: MIT
-doi: "10.5281/zenodo.22120733"
+version: "1.0.1"
+doi: "10.5281/zenodo.22120732"
 repository-code: "https://github.com/Raneem-Knaj/fvpd-analysis"
 keywords:
   - depression detection
