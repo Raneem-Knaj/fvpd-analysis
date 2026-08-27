@@ -1,0 +1,8 @@
+Composite,AU,Label,r_with_depression,p
+DFI,AU01,Inner brow raiser,0.377,0.0001
+DFI,AU04,Brow lowerer,0.516,0.0
+DFI,AU15,Lip corner depressor,0.522,0.0
+DFI,AU17,Chin raiser,0.527,0.0
+PAS,AU06,Cheek raiser,-0.367,0.0001
+PAS,AU12,Lip corner puller,-0.352,0.0003
+PAS,AU06 x AU12,inter-component,0.526,0.0

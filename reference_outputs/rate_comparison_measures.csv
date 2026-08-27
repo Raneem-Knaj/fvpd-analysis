@@ -1,0 +1,24 @@
+measure,label,r,mean_reference,mean_comparison,mean_shift,mean_abs_diff
+AU26,Jaw drop,0.9994,0.3979,0.3922,-0.0057,0.0058
+AU06,Cheek raiser,0.9986,0.2661,0.2668,0.0007,0.002
+AU25,Lips part,0.9982,0.6301,0.629,-0.0011,0.0056
+AU04,Brow lowerer,0.998,0.4861,0.4757,-0.0104,0.0106
+PAS,Positive Affect Suppression,0.997,0.7292,0.7292,0.0,0.0038
+AU28,Lip suck,0.996,0.228,0.2265,-0.0015,0.0046
+DFI,Depressive Facial Index,0.996,0.4184,0.4287,0.0104,0.0113
+AU24,Lip pressor,0.994,0.4189,0.4179,-0.001,0.004
+AU12,Lip corner puller,0.9929,0.2755,0.2747,-0.0007,0.0057
+AU01,Inner brow raiser,0.9925,0.4457,0.4693,0.0236,0.0237
+AU23,Lip tightener,0.9914,0.3709,0.3986,0.0277,0.0278
+AU15,Lip corner depressor,0.9872,0.289,0.3174,0.0285,0.0285
+AU07,Lid tightener,0.9871,0.4943,0.5309,0.0366,0.0373
+AU17,Chin raiser,0.9867,0.4528,0.4526,-0.0002,0.0074
+AU10,Upper lip raiser,0.9861,0.3701,0.3698,-0.0003,0.0064
+AU20,Lip stretcher,0.9769,0.687,0.5442,-0.1428,0.1428
+AU05,Upper lid raiser,0.9628,0.4332,0.3816,-0.0516,0.0517
+AU02,Outer brow raiser,0.9556,0.4957,0.4161,-0.0796,0.0796
+AU09,Nose wrinkler,0.9519,0.2876,0.3374,0.0498,0.0498
+BAD,Between-AU Dispersion,0.9362,0.1718,0.1623,-0.0095,0.0152
+AU14,Dimpler,0.9025,0.3083,0.428,0.1197,0.1197
+AU11,Nasolabial deepener,0.9017,0.5132,0.4053,-0.1079,0.1079
+AU43,Eyes closed,0.6334,0.3988,0.1681,-0.2307,0.2309

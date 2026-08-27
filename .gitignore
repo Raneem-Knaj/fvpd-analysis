@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------
+# NEVER COMMIT: participant-level or identifying material
+#
+# Participant-level data are restricted under the terms of the Enlighten
+# record and the applicable data-use agreement. They belong in the dataset
+# deposit, never in this repository. Only aggregate outputs and the synthetic
+# dataset are public.
+#
+# Run `python src/check_repo_safety.py` before every commit.
+# ---------------------------------------------------------------
+features_*.csv
+FVPD_participant_level*
+*participant_level*
+reference_outputs/features_*
+ROSEfeatures*
+
+data/raw/
+data/frames/
+data/features_step*.csv
+data/temporal_features.csv
+data/synthetic_personality.csv
+data/*.xlsx
+data/*.xls
+keys/
+*_LINKAGE*
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.m4v
+*.3gp
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.checkpoint.json
+
+# Explicitly allowed: synthetic data and documentation are safe to publish
+!data/synthetic_FVPD.csv
+!data/data_dictionary.csv
+
+# ---------------------------------------------------------------
+outputs/
+!outputs/.gitkeep
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+venv-analysis/
+venv-extract/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

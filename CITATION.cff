@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "FVPD: Analysis code for Big Five moderation of depression-facial action unit relationships"
+abstract: >-
+  Analysis pipeline reproducing the statistical results reported in the
+  associated manuscript. Takes participant videos or a feature file and
+  produces moderation models with multiplicity corrections, simple slopes,
+  Johnson-Neyman analysis with bootstrap confidence intervals for the
+  boundary, design sensitivity analysis, and publication figures. Includes a
+  synthetic dataset so the pipeline runs without access to restricted
+  participant data. Reconstructed and verified against archived feature
+  values; not the original analysis code.
+authors:
+  - family-names: Knaj
+    given-names: Raneem
+    orcid: "https://orcid.org/0009-0009-6458-9604"
+    affiliation: "James Watt School of Engineering, University of Glasgow"
+  - family-names: Le Kernec
+    given-names: Julien
+    affiliation: "James Watt School of Engineering, University of Glasgow"
+license: MIT
+repository-code: "https://github.com/Raneem-Knaj/fvpd-analysis"
+keywords:
+  - depression detection
+  - facial action units
+  - Big Five personality
+  - moderation analysis
+  - Johnson-Neyman
+  - affective computing
+  - reproducible research

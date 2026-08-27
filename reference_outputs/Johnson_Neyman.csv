@@ -1,0 +1,5 @@
+DV,Trait,Root,Trait_value,within_observed_range,within_scale_range,Note,pct_below,pct_above,integer_cutpoint,n_at_or_above,mean_depression_above,sd_depression_above,boot_CI_lower,boot_CI_upper,pct_above_at_CI_lower,pct_above_at_CI_upper,n_valid_resamples
+DFI,Openness,1,6.674,False,True,outside observed range,,,,,,,,,,,
+DFI,Openness,2,71.114,False,False,OUTSIDE POSSIBLE SCALE RANGE (3-15) — not interpretable,,,,,,,,,,,
+PAS,Neuroticism,1,10.586,True,True,,61.2,38.8,11.0,40.0,11.62,6.64,9.0,12.06,51.5,5.8,4982.0
+PAS,Neuroticism,2,19.224,False,False,OUTSIDE POSSIBLE SCALE RANGE (3-15) — not interpretable,,,,,,,,,,,

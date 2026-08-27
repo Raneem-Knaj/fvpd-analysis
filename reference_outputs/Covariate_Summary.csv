@@ -1,0 +1,3 @@
+Covariate,n_significant,n_models,p_min,p_max,models_significant
+Sex (male),5,15,0.0143,0.893,BAD x O; BAD x C; BAD x E; BAD x A; BAD x N
+Age,0,15,0.0574,0.384,none

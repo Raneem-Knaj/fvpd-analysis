@@ -1,0 +1,29 @@
+SAMPLING-RATE COMPARISON — 6 fps vs 30 fps
+==========================================================================
+
+Participants: 103
+
+Agreement between participant-level estimates
+---------------------------------------------
+  PAS  r = 0.9970   mean 0.7292 -> 0.7292
+  DFI  r = 0.9960   mean 0.4287 -> 0.4184
+
+  Best-agreeing AU:  AU26 (Jaw drop), r = 0.9994
+  Worst-agreeing AU: AU43 (Eyes closed), r = 0.6334
+
+Agreement varies markedly across action units. Slow, sustained actions agree
+closely; rapid transient actions agree less well. This is consistent with
+greater sampling sensitivity for rapid transient AUs, whose duration can fall
+below the coarser sampling interval. We report the pattern; we have not
+established that temporal dynamics alone account for it.
+
+Key interaction (Neuroticism x depression on PAS)
+--------------------------------------------------
+     6 fps: b = -0.00149  [-0.00260, -0.00039]  p = 0.0085  dR2 = 0.0530
+    30 fps: b = -0.00162  [-0.00272, -0.00051]  p = 0.0046  dR2 = 0.0619
+
+  Significance-status changes across all models: none
+
+The interaction was robust to re-extraction and became somewhat larger under
+denser sampling. It does not survive correction for multiple comparisons at
+either rate and remains exploratory.

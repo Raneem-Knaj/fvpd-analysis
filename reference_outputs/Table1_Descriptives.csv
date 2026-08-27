@@ -1,0 +1,11 @@
+Variable,M,SD,Min,Max,Skewness
+"Age (band midpoint, covariate — NOT sample age)",21.913,2.325,19.0,24.0,-0.337
+Depression score,12.058,6.854,2.0,26.0,0.362
+Openness,10.66,2.112,7.0,15.0,-0.12
+Conscientiousness,11.34,2.312,6.0,15.0,-0.507
+Extraversion,10.214,2.278,5.0,15.0,-0.426
+Agreeableness,11.252,2.488,3.0,15.0,-1.253
+Neuroticism,9.621,2.339,4.0,15.0,-0.023
+DFI (Depressive Facial Index),0.418,0.089,0.191,0.656,-0.049
+PAS (Positive Affect Suppression),0.729,0.097,0.407,0.906,-0.672
+BAD (Between-AU Dispersion),0.172,0.043,0.088,0.26,0.353

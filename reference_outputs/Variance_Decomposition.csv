@@ -1,0 +1,13 @@
+DV,Predictors,R2,adj_R2
+DFI,Depression only,0.4177,0.412
+DFI,Age + sex only,0.1225,0.1049
+DFI,Depression + age + sex,0.4251,0.4076
+DFI,"bivariate r(depression, DV)",0.6463,0.0
+PAS,Depression only,0.1696,0.1613
+PAS,Age + sex only,0.1249,0.1074
+PAS,Depression + age + sex,0.2101,0.1862
+PAS,"bivariate r(depression, DV)",0.4118,1.6e-05
+BAD,Depression only,0.0034,-0.0065
+BAD,Age + sex only,0.0689,0.0503
+BAD,Depression + age + sex,0.0924,0.0649
+BAD,"bivariate r(depression, DV)",-0.0584,0.557846

@@ -1,0 +1,8 @@
+Item,Value
+N,103.0
+n_predictors,5.0
+alpha,0.05
+target_power,0.8
+minimum_detectable_f2,0.0777
+min_detectable_delta_R2_at_R2_0.30,0.0544
+min_detectable_delta_R2_at_R2_0.50,0.0389

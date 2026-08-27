@@ -1,0 +1,13 @@
+Model,Test,Statistic,p
+Openness x DFI,Quadratic vs linear (nested F),0.346,0.7083
+Openness x DFI,Categorical joint test,1.019,0.4018
+Openness x DFI,Mild (5-9) vs reference,0.01064,0.2966
+Openness x DFI,Moderate (10-14) vs reference,0.00446,0.6369
+Openness x DFI,Moderately severe (15-19) vs reference,0.01169,0.3335
+Openness x DFI,Severe (20-27) vs reference,0.01773,0.0723
+Neuroticism x PAS,Quadratic vs linear (nested F),1.256,0.2896
+Neuroticism x PAS,Categorical joint test,3.145,0.018
+Neuroticism x PAS,Mild (5-9) vs reference,-0.01628,0.2112
+Neuroticism x PAS,Moderate (10-14) vs reference,-0.00513,0.6191
+Neuroticism x PAS,Moderately severe (15-19) vs reference,-0.01468,0.2684
+Neuroticism x PAS,Severe (20-27) vs reference,-0.03662,0.0023

@@ -1,0 +1,7 @@
+DV,Trait,delta_R2_observed,f2_observed,power_at_current_N,assumed_true_effect,N_required_for_power_80
+DFI,Openness,0.016,0.0301,0.414,100% of observed,263
+DFI,Openness,0.016,0.0301,0.414,70% of observed,375
+DFI,Openness,0.016,0.0301,0.414,50% of observed,524
+PAS,Neuroticism,0.0619,0.087,0.842,100% of observed,93
+PAS,Neuroticism,0.0619,0.087,0.842,70% of observed,131
+PAS,Neuroticism,0.0619,0.087,0.842,50% of observed,183

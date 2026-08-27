@@ -1,0 +1,5 @@
+Variable,N,M,SD,Min,Max,Skewness
+"Age (years, exact)",103,21.709,1.872,18,25,-0.261
+  n in band 18-20,37,,,,,
+  n in band 21-22,12,,,,,
+  n in band 23-25,54,,,,,

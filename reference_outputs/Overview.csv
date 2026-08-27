@@ -1,0 +1,10 @@
+Item,Value
+N,103
+Models estimated,15
+Significant uncorrected (alpha=0.05),1
+Surviving Benjamini-Hochberg,0
+Surviving Bonferroni,0
+Bonferroni-corrected alpha,0.00333
+Family-wise Type I error rate,53.7%
+Minimum detectable f2 (power .80),0.0777
+Bootstrap resamples,5000

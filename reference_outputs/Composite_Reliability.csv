@@ -1,0 +1,4 @@
+Composite,n_items,Cronbach_alpha,mean_inter_item_r,min_inter_item_r,max_inter_item_r
+DFI,4,0.736,0.413,0.347,0.47
+PAS,2,0.69,0.526,0.526,0.526
+BAD,20,0.667,0.082,-0.413,0.692
