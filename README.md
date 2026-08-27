@@ -275,7 +275,7 @@ Use `--quick` while iterating; drop it for final results.
   title  = {FVPD: Analysis code for Big Five moderation of
             depression--facial action unit relationships},
   year   = {2026},
-  doi    = {10.5281/zenodo.XXXXXXX},
+  doi    = {10.5281/zenodo.22120733},
   url    = {https://github.com/Raneem-Knaj/fvpd-analysis},
   note   = {Code reproducing the results reported in the associated
             manuscript; reconstructed and verified against archived
