@@ -61,26 +61,24 @@ that what is reported is exactly what a reader can reproduce.
 
 ## Sampling-rate comparison
 
-The comparison was computed from two participant-level files: the deposited
-30 fps dataset and a matching 6 fps file from the originally submitted
-extraction, pseudonymised and banded identically. **Neither is in this
-repository.** Both are participant-level mental-health data and are held in the
-dataset record under its access conditions.
+The sampling-rate comparison was performed to address the reviewer's concern
+about the original temporal downsampling. It compares the final 30-fps features
+with the original 6-fps participant-level feature file retained securely by the
+authors as analysis provenance. The original 6-fps participant-level file is
+**not** part of the Enlighten deposit and is not public.
 
-A researcher granted access to the dataset can reproduce the comparison with:
-
-```cmd
-python src\compare_sampling_rates.py ^
-    --reference FVPD_participant_level.xlsx --reference-label "30 fps" ^
-    --comparison FVPD_participant_level_6fps.xlsx --comparison-label "6 fps"
-```
+Accordingly, the 6-vs-30-fps comparison cannot be independently re-run from the
+deposited full-frame dataset alone. The aggregate comparison outputs are included
+here so the reported robustness results can be inspected directly.
 
 Agreement between the two extractions varies across action units: PAS *r* = .997
 with an identical mean, DFI *r* = .996, and the lowest agreement at AU43 (eye
-closure, *r* = .633). This is consistent with greater sampling sensitivity for
-rapid transient AUs, whose duration can fall below the coarser sampling
-interval; we report the pattern without claiming that temporal dynamics alone
-account for it. No model changes significance status between rates.
+closure, *r* = .633). This pattern is consistent with greater sampling sensitivity
+for rapid transient AUs; we do not claim that temporal dynamics alone account for
+the differences. No model changes nominal significance status between rates.
+
+For provenance, the comparison can be re-run only by an authorised holder of the
+retained original 6-fps feature file using `src/compare_sampling_rates.py`.
 
 ---
 
